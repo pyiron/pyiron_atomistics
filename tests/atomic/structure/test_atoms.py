@@ -1808,7 +1808,6 @@ class TestAtoms(unittest.TestCase):
         self.assertEqual(list(converted[1].get_chemical_symbols()), ["O", "H", "H"])
 
 
-
 def generate_fcc_lattice(a=4.2):
     positions = [[0, 0, 0]]
     cell = (np.ones((3, 3)) - np.eye(3)) * 0.5 * a
