@@ -1798,6 +1798,16 @@ class TestAtoms(unittest.TestCase):
         atoms = pyiron_to_ase(structure)
         self.assertEqual(atoms.arrays["initial_magmoms"].tolist(), [[0, 0, 1]])
 
+    def test_ase_to_pyiron_trajectory_list(self):
+        frames = [molecule("H2"), molecule("H2O")]
+        converted = ase_to_pyiron(frames)
+        self.assertIsInstance(converted, list)
+        self.assertEqual(len(converted), 2)
+        self.assertTrue(all(isinstance(s, Atoms) for s in converted))
+        self.assertEqual(list(converted[0].get_chemical_symbols()), ["H", "H"])
+        self.assertEqual(list(converted[1].get_chemical_symbols()), ["O", "H", "H"])
+
+
 
 def generate_fcc_lattice(a=4.2):
     positions = [[0, 0, 0]]
