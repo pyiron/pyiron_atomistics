@@ -3044,15 +3044,17 @@ class CrystalStructure(object):
 
 def ase_to_pyiron(ase_obj):
     """
-    Convert an ase.atoms.Atoms structure object to its equivalent pyiron structure
+    Convert an ase.atoms.Atoms structure object (or list of them) to its equivalent pyiron structure
 
     Args:
-        ase_obj(ase.atoms.Atoms): The ase atoms instance to convert
+        ase_obj(ase.atoms.Atoms | list[ase.atoms.Atoms]): The ase atoms instance (or list of instances) to convert
 
     Returns:
-        pyiron.atomistics.structure.atoms.Atoms: The equivalent pyiron structure
+        pyiron.atomistics.structure.atoms.Atoms | list[Atoms]: The equivalent pyiron structure(s)
 
     """
+    if isinstance(ase_obj, list):
+        return [ase_to_pyiron(obj) for obj in ase_obj]
     element_list = ase_obj.get_chemical_symbols()
     cell = ase_obj.cell
     positions = ase_obj.get_positions()
